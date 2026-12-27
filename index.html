@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrammarHub — Английский: ОГЭ, ЕГЭ и Вся грамматика (A1–C1)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation with 3-Dot Section Switcher -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="logo-mark" aria-hidden="true">En</span>
+        <span id="brand-home" class="brand-title" title="На главную раздела">GrammarHub</span>
+        <span id="active-section-pill" class="section-pill oge">ОГЭ · 9 класс</span>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="progress-chip" title="Выполнено практических заданий">
+          <span id="global-progress-text">0 выполнено</span>
+          <div class="progress-track">
+            <div id="global-progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <button id="open-cheatsheet" type="button" class="icon-btn" title="Открыть быструю шпаргалку">
+          <span>Шпаргалка</span>
+        </button>
+
+        <button id="theme-toggle" type="button" class="icon-btn" aria-label="Переключить тему" title="Светлая / тёмная тема">
+          🌓
+        </button>
+
+        <!-- 3-Dot Menu (⋮) for Switching Sections -->
+        <div class="dots-menu-wrap">
+          <button
+            id="dots-menu-btn"
+            type="button"
+            class="dots-trigger"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="dots-dropdown"
+            aria-label="Переключить раздел (ОГЭ, ЕГЭ, Вся грамматика)"
+            title="Переключить раздел"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="5" r="2.2" />
+              <circle cx="12" cy="12" r="2.2" />
+              <circle cx="12" cy="19" r="2.2" />
+            </svg>
+          </button>
+
+          <div id="dots-dropdown" class="dots-dropdown" role="menu" hidden>
+            <div class="menu-label">Выбери траекторию</div>
+
+            <button type="button" class="menu-item active" role="menuitem" data-section="oge">
+              <span class="menu-dot oge"></span>
+              <div>
+                <div class="menu-item-title">ОГЭ (9 класс)</div>
+                <div class="menu-item-desc">Задания 20–28 (грамматика) и 29–34 (словообразование) по ФИПИ 2026</div>
+              </div>
+            </button>
+
+            <button type="button" class="menu-item" role="menuitem" data-section="ege">
+              <span class="menu-dot ege"></span>
+              <div>
+                <div class="menu-item-title">ЕГЭ (11 класс)</div>
+                <div class="menu-item-desc">Задания 19–24 (грамматика) и 25–29 (словообразование)</div>
+              </div>
+            </button>
+
+            <button type="button" class="menu-item" role="menuitem" data-section="all">
+              <span class="menu-dot all"></span>
+              <div>
+                <div class="menu-item-title">Вся грамматика (A1–C1)</div>
+                <div class="menu-item-desc">Полная карта тем по уровням без привязки к экзаменам</div>
+              </div>
+            </button>
+
+            <div class="menu-divider"></div>
+            <button type="button" class="menu-item" role="menuitem" id="reset-progress-btn">
+              <span style="font-size:14px; line-height:1.2;">↺</span>
+              <div>
+                <div class="menu-item-title" style="font-size:13px;">Сбросить мой прогресс</div>
+                <div class="menu-item-desc">Очистить отметки выполненных заданий</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dynamic App Root -->
+  <main id="app-root" class="container"></main>
+
+  <!-- Universal Cheat Sheet Modal -->
+  <dialog id="cheatsheet-dialog">
+    <div style="display:flex; align-items:center; justify-content:space-between; padding:14px 18px; border-bottom:1px solid var(--border);">
+      <strong style="font-size:15px;">Быстрая шпаргалка: Времена + Словообразование</strong>
+      <button id="close-cheatsheet" type="button" class="icon-btn" style="height:30px; min-width:30px; padding:0;">✕</button>
+    </div>
+    <div style="padding:18px; overflow-y:auto; max-height:calc(85vh - 60px); font-size:13px; display:flex; flex-direction:column; gap:14px;">
+      <div class="grid-2">
+        <div class="subcard">
+          <strong style="color:var(--aux);">Настоящие (Present)</strong>
+          <ul style="margin:6px 0 0; padding-left:18px; color:var(--text-muted);">
+            <li><strong>Simple:</strong> V1 / V-s · do/does (привычки, факты)</li>
+            <li><strong>Continuous:</strong> am/is/are + V-ing (сейчас, временно)</li>
+            <li><strong>Perfect:</strong> have/has + V3 (результат сейчас, опыт)</li>
+            <li><strong>Perfect Cont.:</strong> have/has been + V-ing (длится до сих пор)</li>
+          </ul>
+        </div>
+        <div class="subcard">
+          <strong style="color:var(--end);">Прошедшие (Past)</strong>
+          <ul style="margin:6px 0 0; padding-left:18px; color:var(--text-muted);">
+            <li><strong>Simple:</strong> V2 / -ed · did (факт в закрытом прошлом)</li>
+            <li><strong>Continuous:</strong> was/were + V-ing (фон, процесс)</li>
+            <li><strong>Perfect:</strong> had + V3 (раньше другого события)</li>
+            <li><strong>Passive:</strong> am/is/are / was/were + V3</li>
+          </ul>
+        </div>
+      </div>
+      <div class="subcard">
+        <strong>Шпаргалка по частям речи (ОГЭ 29–34 / ЕГЭ 25–29)</strong>
+        <ul style="margin:6px 0 0; padding-left:18px; color:var(--text-muted);">
+          <li><strong>Существительное:</strong> -er/-or, -ness, -ist, -ship, -ing, -sion/-tion, -ance/-ence, -ment, -ity/-ty</li>
+          <li><strong>Прилагательное:</strong> -y, -ic, -ful, -al, -ly, -ian/-an, -ing, -ous, -ible/-able, -less, -ive · префикс inter-</li>
+          <li><strong>Глагол:</strong> префиксы re-, dis-, mis- · суффиксы -ise/-ize (ЕГЭ)</li>
+          <li><strong>Наречие:</strong> -ly · <strong>Отрицание:</strong> un-, in-/im- · <strong>Порядковые:</strong> -th</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data/catalog.js"></script>
+  <script src="data/lessons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
